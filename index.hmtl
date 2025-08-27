@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎾 Sadie's Debt Freedom Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.9;
+            text-transform: uppercase;
+        }
+
+        .progress-section {
+            padding: 20px;
+        }
+
+        .progress-title {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .thermometer-container {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .thermometer {
+            background: white;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .thermometer-fill {
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .milestones {
+            margin-bottom: 20px;
+        }
+
+        .milestone {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .milestone.achieved {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .milestone-text {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .milestone-reward {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .check-mark {
+            color: #28a745;
+            font-size: 18px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .feeling-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .feeling-btn {
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            background: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .feeling-btn:hover, .feeling-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .feeling-emoji {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .feeling-text {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #48dbfb, #0abde3);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .entries {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .entry {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .entry-date {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .entry-content {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                max-width: none;
+            }
+            
+            .stats {
+                padding: 15px;
+                gap: 10px;
+            }
+            
+            .stat-number {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎾 DEBT FREEDOM GAME 🎾</h1>
+            <p>Sadie's Journey to Financial Freedom</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="debtLeft">$20.7K</div>
+                <div class="stat-label">Debt Left</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="monthsLeft">17</div>
+                <div class="stat-label">Months Left</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">Progress</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-title">🔥 DEBT DESTROYER THERMOMETER 🔥</div>
+            <div class="thermometer-container">
+                <div class="thermometer">
+                    <div class="thermometer-fill" id="progressBar" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="progress-section">
+            <div class="progress-title">🏆 MILESTONE REWARDS</div>
+            <div class="milestones">
+                <div class="milestone" data-amount="18000">
+                    <div>
+                        <div class="milestone-text">$18K Mark</div>
+                        <div class="milestone-reward">🎾 New Tennis Grip</div>
+                    </div>
+                    <div class="check-mark hidden">✓</div>
+                </div>
+                <div class="milestone" data-amount="15000">
+                    <div>
+                        <div class="milestone-text">$15K Mark</div>
+                        <div class="milestone-reward">👕 Athletic Wear Haul</div>
+                    </div>
+                    <div class="check-mark hidden">✓</div>
+                </div>
+                <div class="milestone" data-amount="10000">
+                    <div>
+                        <div class="milestone-text">$10K Mark</div>
+                        <div class="milestone-reward">🎉 HALFWAY PARTY!</div>
+                    </div>
+                    <div class="check-mark hidden">✓</div>
+                </div>
+                <div class="milestone" data-amount="0">
+                    <div>
+                        <div class="milestone-text">DEBT FREE</div>
+                        <div class="milestone-reward">🏆 EPIC CELEBRATION</div>
+                    </div>
+                    <div class="check-mark hidden">✓</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Check-in Form -->
+        <div class="form-section">
+            <div class="progress-title">🌅 WEEKLY CHECK-IN</div>
+            
+            <div class="form-group">
+                <label class="form-label">📅 Date</label>
+                <input type="date" class="form-input" id="entryDate">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">🙏 This week I'm grateful for:</label>
+                <input type="text" class="form-input" id="gratitude1" placeholder="Something in your life...">
+                <input type="text" class="form-input" id="gratitude2" placeholder="A person who supports you..." style="margin-top: 5px;">
+                <input type="text" class="form-input" id="gratitude3" placeholder="A small joy or win..." style="margin-top: 5px;">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">💰 Money win this week:</label>
+                <input type="text" class="form-input" id="moneyWin" placeholder="Any progress, no matter how small...">
+            </div>
+
+            <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <label class="form-label">💵 Amount Paid</label>
+                    <input type="number" class="form-input" id="amountPaid" placeholder="0">
+                </div>
+                <div>
+                    <label class="form-label">📊 New Balance</label>
+                    <input type="number" class="form-input" id="newBalance" placeholder="20697">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">💭 How I'm feeling about money:</label>
+                <div class="feeling-grid">
+                    <div class="feeling-btn" data-feeling="Happy">
+                        <span class="feeling-emoji">😊</span>
+                        <span class="feeling-text">Happy</span>
+                    </div>
+                    <div class="feeling-btn" data-feeling="Motivated">
+                        <span class="feeling-emoji">💪</span>
+                        <span class="feeling-text">Motivated</span>
+                    </div>
+                    <div class="feeling-btn" data-feeling="Focused">
+                        <span class="feeling-emoji">🎯</span>
+                        <span class="feeling-text">Focused</span>
+                    </div>
+                    <div class="feeling-btn" data-feeling="Stressed">
+                        <span class="feeling-emoji">😰</span>
+                        <span class="feeling-text">Stressed</span>
+                    </div>
+                    <div class="feeling-btn" data-feeling="Proud">
+                        <span class="feeling-emoji">🏆</span>
+                        <span class="feeling-text">Proud</span>
+                    </div>
+                    <div class="feeling-btn" data-feeling="Excited">
+                        <span class="feeling-emoji">🎉</span>
+                        <span class="feeling-text">Excited</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">⭐ Next week I will:</label>
+                <input type="text" class="form-input" id="nextWeekGoal" placeholder="One small action to keep momentum...">
+            </div>
+
+            <button class="btn btn-primary" onclick="saveEntry()">💾 Save This Week's Entry</button>
+            <button class="btn btn-secondary" onclick="exportData()">📊 Export to Spreadsheet</button>
+        </div>
+
+        <!-- Recent Entries -->
+        <div class="progress-section">
+            <div class="progress-title">📚 Your Journey</div>
+            <div class="entries" id="entriesList">
+                <p style="text-align: center; color: #666; font-style: italic;">No entries yet. Start your first check-in!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initial data
+        const INITIAL_DEBT = 20696.62;
+        let currentDebt = INITIAL_DEBT;
+        let entries = JSON.parse(localStorage.getItem('debtEntries') || '[]');
+        let selectedFeeling = '';
+
+        // Set today's date
+        document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+
+        // Feeling button handlers
+        document.querySelectorAll('.feeling-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedFeeling = this.dataset.feeling;
+            });
+        });
+
+        function updateProgress(newBalance = currentDebt) {
+            currentDebt = newBalance;
+            
+            // Calculate progress
+            const progress = Math.max(0, ((INITIAL_DEBT - currentDebt) / INITIAL_DEBT) * 100);
+            const monthsLeft = Math.ceil(currentDebt / 1200); // Assuming $1200/month payment
+            
+            // Update UI
+            document.getElementById('debtLeft').textContent = `$${(currentDebt/1000).toFixed(1)}K`;
+            document.getElementById('monthsLeft').textContent = monthsLeft;
+            document.getElementById('progressPercent').textContent = `${progress.toFixed(1)}%`;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressBar').textContent = `${progress.toFixed(1)}%`;
+            
+            // Update milestones
+            document.querySelectorAll('.milestone').forEach(milestone => {
+                const targetAmount = parseInt(milestone.dataset.amount);
+                const checkMark = milestone.querySelector('.check-mark');
+                
+                if (currentDebt <= targetAmount) {
+                    milestone.classList.add('achieved');
+                    checkMark.classList.remove('hidden');
+                } else {
+                    milestone.classList.remove('achieved');
+                    checkMark.classList.add('hidden');
+                }
+            });
+        }
+
+        function saveEntry() {
+            const entry = {
+                id: Date.now(),
+                date: document.getElementById('entryDate').value,
+                gratitude: [
+                    document.getElementById('gratitude1').value,
+                    document.getElementById('gratitude2').value,
+                    document.getElementById('gratitude3').value
+                ],
+                moneyWin: document.getElementById('moneyWin').value,
+                amountPaid: document.getElementById('amountPaid').value,
+                newBalance: document.getElementById('newBalance').value,
+                feeling: selectedFeeling,
+                nextWeekGoal: document.getElementById('nextWeekGoal').value
+            };
+
+            // Update debt if new balance provided
+            if (entry.newBalance) {
+                updateProgress(parseFloat(entry.newBalance));
+            }
+
+            // Save entry
+            entries.unshift(entry);
+            localStorage.setItem('debtEntries', JSON.stringify(entries));
+
+            // Check for milestone achievements
+            checkMilestones(parseFloat(entry.newBalance) || currentDebt);
+
+            // Clear form
+            clearForm();
+            
+            // Update display
+            displayEntries();
+            
+            alert('✨ Entry saved! Keep up the amazing work! 🎾');
+        }
+
+        function checkMilestones(newBalance) {
+            const milestoneAmounts = [18000, 15000, 10000, 5000, 0];
+            const rewards = ['🎾 New Tennis Grip', '👕 Athletic Wear Haul', '🎉 HALFWAY PARTY!', '🌴 Weekend Getaway', '🏆 EPIC CELEBRATION'];
+            
+            milestoneAmounts.forEach((amount, index) => {
+                if (currentDebt > amount && newBalance <= amount) {
+                    setTimeout(() => {
+                        alert(`🎉 MILESTONE ACHIEVED! 🎉\n\n${rewards[index]}\n\nYou deserve to celebrate this win!`);
+                    }, 500);
+                }
+            });
+        }
+
+        function clearForm() {
+            document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('gratitude1').value = '';
+            document.getElementById('gratitude2').value = '';
+            document.getElementById('gratitude3').value = '';
+            document.getElementById('moneyWin').value = '';
+            document.getElementById('amountPaid').value = '';
+            document.getElementById('newBalance').value = '';
+            document.getElementById('nextWeekGoal').value = '';
+            document.querySelectorAll('.feeling-btn').forEach(b => b.classList.remove('active'));
+            selectedFeeling = '';
+        }
+
+        function displayEntries() {
+            const entriesList = document.getElementById('entriesList');
+            
+            if (entries.length === 0) {
+                entriesList.innerHTML = '<p style="text-align: center; color: #666; font-style: italic;">No entries yet. Start your first check-in!</p>';
+                return;
+            }
+
+            entriesList.innerHTML = entries.slice(0, 5).map(entry => `
+                <div class="entry">
+                    <div class="entry-date">${new Date(entry.date).toLocaleDateString()}</div>
+                    <div class="entry-content">
+                        <strong>Balance:</strong> $${parseFloat(entry.newBalance || currentDebt).toLocaleString()}<br>
+                        <strong>Win:</strong> ${entry.moneyWin || 'No win recorded'}<br>
+                        <strong>Feeling:</strong> ${entry.feeling || 'Not specified'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportData() {
+            if (entries.length === 0) {
+                alert('No data to export yet! Add some entries first.');
+                return;
+            }
+
+            const headers = ['Date', 'New Balance', 'Amount Paid', 'Gratitude 1', 'Gratitude 2', 'Gratitude 3', 'Money Win', 'Feeling', 'Next Week Goal'];
+            const csvData = entries.map(entry => [
+                entry.date,
+                entry.newBalance || '',
+                entry.amountPaid || '',
+                entry.gratitude[0] || '',
+                entry.gratitude[1] || '',
+                entry.gratitude[2] || '',
+                entry.moneyWin || '',
+                entry.feeling || '',
+                entry.nextWeekGoal || ''
+            ]);
+
+            const csvContent = [headers, ...csvData]
+                .map(row => row.map(field => `"${field}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sadie-debt-freedom-journey.csv';
+            a.click();
+            
+            alert('📊 Data exported! Open in Google Sheets or Excel to see your journey!');
+        }
+
+        // Initialize display
+        updateProgress();
+        displayEntries();
+    </script>
+</body>
+</html>
